@@ -218,7 +218,9 @@ function paint(){
   TABS.forEach(k=>{
     const b=document.createElement("button");
     b.textContent=t("tab."+k); b.className = k===tab?"on":"";
-    b.onclick=()=>{tab=k; window.scrollTo({top:0,behavior:"smooth"}); render();};
+    b.onclick=()=>{tab=k; render();
+      const nav=document.querySelector("nav.tabs");
+      window.scrollTo({top:Math.max(0, nav.offsetTop-44), behavior:"smooth"});};
     tb.appendChild(b);
   });
   render();
@@ -287,6 +289,8 @@ function spotCard(s){
 
 function render(){
   const v = document.getElementById("view");
+  const tb = document.getElementById("tabs");
+  Array.from(tb.children).forEach((b,i)=>b.classList.toggle("on", TABS[i]===tab));
   if(tab==="agencies"){
     v.innerHTML = head("agencies") + DATA.agencies.map(agencyCard).join("");
   } else if(tab==="eats"){
@@ -313,7 +317,6 @@ function render(){
           <a href="${p.url}" target="_blank" rel="noopener">MAP →</a></div>`).join("")}
       </article>`).join("") + `</div>`;
   }
-  window.scrollTo({top:0,behavior:"instant" in window ? "instant" : "auto"});
 }
 
 function setFilter(a){eatFilter=a;render();}
